@@ -126,7 +126,7 @@ function showBanner(win: Window, opener?: HTMLElement): void {
     "Can we use Google Analytics cookies to count visits? Nothing goes to Google unless you accept. ",
   );
   const link = doc.createElement("a");
-  link.href = "./privacy.html#website";
+  link.href = "/privacy#website";
   link.textContent = "Privacy";
   text.append(link);
   const actions = doc.createElement("div");

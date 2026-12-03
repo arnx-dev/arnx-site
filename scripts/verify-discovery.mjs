@@ -43,7 +43,11 @@ export function inspectHtml(html, canonical) {
   assert.equal(meta("og:url"), canonical);
   assert.equal(meta("og:title"), title);
   assert.equal(meta("og:description"), description);
-  assert.equal(meta("og:type"), "website");
+  // Articles are og:type article (checked against the page kind below).
+  assert(
+    ["website", "article"].includes(meta("og:type")),
+    `${canonical}: og:type`,
+  );
   assert.equal(meta("og:image"), `${origin}/og.png`);
   meta("og:image:alt");
   assert.equal(meta("twitter:card"), "summary_large_image");
@@ -189,6 +193,11 @@ export async function verify(base) {
     assert(html.includes('"@type":"BreadcrumbList"'), page.path);
     if (page.kind === "article")
       assert(html.includes('"@type":"TechArticle"'), page.path);
+    assert.equal(
+      html.includes('<meta property="og:type" content="article" />'),
+      page.kind === "article",
+      `${page.path}: og:type`,
+    );
   }
   const overview = await get("/llms.txt");
   assert.match(overview.type, /text\/plain/);

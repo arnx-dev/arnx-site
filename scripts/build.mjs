@@ -8,6 +8,8 @@ import {
   robots,
   softwareApplication,
   organization,
+  website,
+  websiteRef,
   llms,
   llmsFull,
 } from "./discovery.mjs";
@@ -53,6 +55,8 @@ const fullTextPages = [
   ...content.map((page) => page.file),
   "case-study.html",
 ];
+const viewport =
+  '<meta name="viewport" content="width=device-width, initial-scale=1" />';
 const jsonLd = (schema) =>
   `<script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>`;
 export async function buildSite() {
@@ -129,7 +133,7 @@ export async function buildSite() {
         html: await renderPage(await readFile(`src/${page}`, "utf8")),
         schemas:
           page === "index.html"
-            ? [softwareApplication(release), organization(release)]
+            ? [website(), softwareApplication(release), organization(release)]
             : page === "product.html"
               ? [softwareApplication(release)]
               : [],
@@ -140,35 +144,53 @@ export async function buildSite() {
         file: page.file,
         html: rootLinks(await renderPage(renderContentPage(page))),
         schemas: contentSchemas(page, release),
+        updated: page.updated,
       })),
     )),
   ];
-  for (const { file, html, schemas } of sources) {
+  // Inline scripts go after the charset and viewport tags, so the charset
+  // stays within the first 1024 bytes.
+  const afterViewport = (html, file, scripts) => {
+    if (html.split(viewport).length !== 2)
+      throw new Error(`${file}: expected one viewport meta tag`);
+    return html.replace(viewport, `${viewport}${scripts}`);
+  };
+  for (const { file, html, schemas, updated } of sources) {
     const canonical = html.match(/rel="canonical" href="([^"]+)"/)[1];
-    if (new URL(canonical).origin !== origin || urls.includes(canonical))
+    if (
+      new URL(canonical).origin !== origin ||
+      urls.some((url) => url.loc === canonical)
+    )
       throw new Error("Invalid or duplicate canonical");
-    urls.push(canonical);
+    urls.push({ loc: canonical, lastmod: updated });
     const structuredData = jsonLd({
       "@context": "https://schema.org",
       "@type": "WebPage",
       url: canonical,
       name: html.match(/<title>([^<]+)<\/title>/)[1],
-      isPartOf: {
-        "@type": "WebSite",
-        name: "arnx",
-        url: "https://arnx.dev/",
-      },
+      isPartOf: websiteRef,
     });
     await mkdir(dirname(`dist/${file}`), { recursive: true });
     await writeFile(
       `dist/${file}`,
-      html.replace(
-        "<head>",
-        `<head>${themeScript}${googleTag}${structuredData}${schemas.map(jsonLd).join("")}`,
+      afterViewport(
+        html,
+        file,
+        `${themeScript}${googleTag}${structuredData}${schemas.map(jsonLd).join("")}`,
       ),
     );
     built.set(file, { canonical, html });
   }
+  // GitHub Pages serves 404.html for any missing path, at any depth, so its
+  // links are root-relative. Not in the sitemap, and not indexed.
+  await writeFile(
+    "dist/404.html",
+    afterViewport(
+      rootLinks(await renderPage(await readFile("src/404.html", "utf8"))),
+      "404.html",
+      themeScript,
+    ),
+  );
   for (const asset of publicAssets)
     await copyFile(`public/brand/${asset}`, `dist/brand/${asset}`);
   await copyFile("public/og.png", "dist/og.png");
@@ -187,7 +209,7 @@ export async function buildSite() {
   await copyFile("CNAME", "dist/CNAME");
   await writeFile(
     "dist/sitemap.xml",
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((url) => `<url><loc>${url}</loc></url>`).join("")}</urlset>\n`,
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(({ loc, lastmod }) => `<url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`).join("")}</urlset>\n`,
   );
   const key = indexNowKey();
   if (key) await writeFile(`dist/${key}.txt`, key);

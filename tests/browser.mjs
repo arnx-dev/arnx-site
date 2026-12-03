@@ -199,7 +199,7 @@ try {
     "menu-toggle",
   );
   await page.locator(".menu-toggle").click();
-  await page.locator('#mobile-nav a[href="./index.html#how-it-works"]').click();
+  await page.locator('#mobile-nav a[href="/#how-it-works"]').click();
   assert.equal(await page.locator("#mobile-nav").isVisible(), false);
   await page.goto(`${url}/quickstart.html`);
   await page.locator('[data-copy="workflow-code"]').click();
@@ -340,7 +340,7 @@ try {
     }
     assert.equal(
       await visitor.locator(".consent a").getAttribute("href"),
-      "./privacy.html#website",
+      "/privacy#website",
     );
     await visitor.waitForTimeout(2000);
     assert.deepEqual(tagRequests, [], "the tag loaded before a choice");
