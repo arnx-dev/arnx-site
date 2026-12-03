@@ -109,6 +109,7 @@ export function llms(release, content = [], sections = {}) {
 ## Start here
 - [Quickstart](${origin}/quickstart.html): install, first review, Cloud, the agent skill, costs and common failures.
 - [For coding agents](${origin}/agents/): when an agent should use arnx, what needs human approval, and the fix loop.
+- [GitHub App](${origin}/github-app/): pull request review that comments only on bugs a test has proven; early access, free for public repositories.
 - [Product](${origin}/product.html): what a finding and a check mean.
 - [Source code](${repo.url}): the Apache-2.0 CLI.
 - [Agent Skill (SKILL.md)](${repo.skillUrl}): the instructions an agent follows.
