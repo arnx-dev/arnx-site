@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { build } from "esbuild";
 import { mkdir, rm, copyFile, readFile, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
@@ -124,6 +125,10 @@ export async function buildSite() {
     define: { PILOT_ENDPOINT: JSON.stringify(endpoint) },
     target: "es2022",
   });
+  const cssVersion = createHash("sha256")
+    .update(await readFile("dist/assets/styles.css"))
+    .digest("hex")
+    .slice(0, 12);
   const urls = [];
   const built = new Map();
   const sources = [
@@ -153,7 +158,9 @@ export async function buildSite() {
   const afterViewport = (html, file, scripts) => {
     if (html.split(viewport).length !== 2)
       throw new Error(`${file}: expected one viewport meta tag`);
-    return html.replace(viewport, `${viewport}${scripts}`);
+    return html
+      .replace('assets/styles.css"', `assets/styles.css?v=${cssVersion}"`)
+      .replace(viewport, `${viewport}${scripts}`);
   };
   for (const { file, html, schemas, updated } of sources) {
     const canonical = html.match(/rel="canonical" href="([^"]+)"/)[1];

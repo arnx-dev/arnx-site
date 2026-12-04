@@ -2251,7 +2251,7 @@ details[open] > summary::after {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   padding-block: 1rem;
-  border-block: 1px solid currentColor;
+  border-block: 1px solid var(--color-border);
 }
 .review-steps {
   display: grid;
@@ -2271,4 +2271,36 @@ details[open] > summary::after {
 }
 .access-options p {
   margin: 0.5rem 0 1.2rem;
+}
+
+#evidence > h2,
+#open-source > h2 {
+  margin-bottom: 1rem;
+}
+#evidence > p:not(.eyebrow),
+#open-source > p {
+  max-width: 72ch;
+}
+#evidence .review-sample {
+  margin-top: 2rem;
+  max-width: 56rem;
+}
+.review-sample pre {
+  margin-block: 1rem;
+}
+.review-sample .text-link {
+  margin-top: 1rem;
+}
+.access-options {
+  column-gap: clamp(2rem, 6vw, 5rem);
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+@media (max-width: 700px) {
+  .access-options {
+    grid-template-columns: 1fr;
+  }
+  .access-options > div + div {
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border);
+  }
 }
