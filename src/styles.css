@@ -2259,3 +2259,16 @@ details[open] > summary::after {
   gap: 2.5rem;
   padding-inline-start: 1.5rem;
 }
+
+.access-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 2rem;
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+.access-options h2 {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+}
+.access-options p {
+  margin: 0.5rem 0 1.2rem;
+}

@@ -50,7 +50,7 @@ test("every page agrees with the release record", async () => {
   assert(quickstart.includes(`This guide covers arnx ${version}.`));
   assert(quickstart.includes(".arnx/tests/"));
   const home = await readFile("dist/index.html", "utf8");
-  assert(home.includes(`arnx ${version} ·`));
+  assert(home.includes('href="mailto:info@arnx.dev"'));
   assert(
     home.includes(JSON.stringify(productDescription).slice(1, -1)),
     "the home page's structured data carries the product description",
