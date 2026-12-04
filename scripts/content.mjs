@@ -2,7 +2,7 @@
 // Each file under src/content/ is a body fragment that starts with a JSON
 // "meta" comment. The path comes from the file name, the head from the meta.
 import { readdir, readFile } from "node:fs/promises";
-import { origin } from "./discovery.mjs";
+import { origin, websiteRef } from "./discovery.mjs";
 
 const root = new URL("../src/content/", import.meta.url);
 export const sections = {
@@ -117,7 +117,7 @@ export function contentSchemas(page, release) {
       author: { "@id": `${origin}/#organization` },
       publisher: { "@id": `${origin}/#organization` },
       about: { "@id": `${origin}/#software` },
-      isPartOf: { "@type": "WebSite", name: "arnx", url: `${origin}/` },
+      isPartOf: websiteRef,
       ...(release?.cli?.version
         ? { dependencies: `arnx ${release.cli.version}` }
         : {}),
@@ -164,7 +164,7 @@ export function renderContentPage(page, all = content) {
     <link rel="canonical" href="${page.canonical}" />
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />
-    <meta property="og:type" content="website" />
+    ${page.kind === "article" ? `<meta property="og:type" content="article" />\n    <meta property="article:modified_time" content="${page.updated}" />` : '<meta property="og:type" content="website" />'}
     <meta property="og:url" content="${page.canonical}" />
     <meta property="og:image" content="${origin}/og.png" />
     <meta property="og:image:width" content="1200" />

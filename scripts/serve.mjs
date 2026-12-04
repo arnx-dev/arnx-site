@@ -50,8 +50,12 @@ export function serve(port = Number(process.env.PORT || 4173)) {
       });
       res.end(data);
     } catch {
-      res.writeHead(404, { "Content-Type": "text/plain" });
-      res.end("Not found");
+      // Like GitHub Pages: a missing path gets 404.html, with status 404.
+      const page = await readFile(resolve(root, "404.html")).catch(() => null);
+      res.writeHead(404, {
+        "Content-Type": page ? mime[".html"] : "text/plain",
+      });
+      res.end(page || "Not found");
     }
   });
   server.listen(port, "127.0.0.1", () =>

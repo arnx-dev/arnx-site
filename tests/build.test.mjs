@@ -25,6 +25,10 @@ test("public build: metadata, licensing, real destinations, and all internal fra
   );
   for (const page of allPages) {
     const html = await readFile(`dist/${page}`, "utf8");
+    assert(
+      Buffer.from(html).indexOf('<meta charset="UTF-8" />') < 1024,
+      `${page}: charset within the first 1024 bytes`,
+    );
     assert.equal((html.match(/<h1(?:\s[^>]*)?>/g) || []).length, 1, page);
     assert(
       !/\{\{[A-Z_]+\}\}|\bMIT\b|Private developer pilot|Request a pilot invite|noindex/.test(
@@ -33,7 +37,7 @@ test("public build: metadata, licensing, real destinations, and all internal fra
       page,
     );
     assert(
-      /href="\.?\/privacy\.html"/.test(html) &&
+      html.includes('href="/privacy"') &&
         /href="\.?\/security\.html"/.test(html) &&
         /href="\.?\/license\.html"/.test(html),
       page,
@@ -100,7 +104,12 @@ test("public build: metadata, licensing, real destinations, and all internal fra
   const fullText = await readFile("dist/llms-full.txt", "utf8");
   assert.match(overview, /^# arnx\n\n> arnx is an open-source/);
   for (const page of content) {
-    assert(sitemap.includes(`<loc>${page.canonical}</loc>`), page.file);
+    assert(
+      sitemap.includes(
+        `<loc>${page.canonical}</loc><lastmod>${page.updated}</lastmod>`,
+      ),
+      page.file,
+    );
     assert(fullText.includes(`Source: ${page.canonical}\n`), page.file);
     if (page.kind !== "index")
       assert(overview.includes(`(${page.canonical})`), page.file);
@@ -112,9 +121,27 @@ test("public build: metadata, licensing, real destinations, and all internal fra
       page.file,
     );
     assert(html.includes('aria-label="Breadcrumb"'), page.file);
+    assert.equal(
+      html.includes('<meta property="og:type" content="article" />') &&
+        html.includes(
+          `<meta property="article:modified_time" content="${page.updated}" />`,
+        ),
+      page.kind === "article",
+      page.file,
+    );
   }
   const home = await readFile("dist/index.html", "utf8");
   assert(home.includes('"@type":"Organization"'));
+  assert(
+    home.includes(
+      '"@type":"WebSite","@id":"https://arnx.dev/#website","name":"arnx"',
+    ),
+  );
+  const notFound = await readFile("dist/404.html", "utf8");
+  assert(notFound.includes('<meta name="robots" content="noindex" />'));
+  assert(!notFound.includes('rel="canonical"'));
+  assert(!/(?:href|src)="\.\//.test(notFound), "404 links are root-relative");
+  assert(!sitemap.includes("404"));
   assert(home.includes('href="/agents/"'));
   assert(home.includes("Evidence from real repositories"));
   assert(home.includes("https://github.com/arnx-dev/checkout-demo"));
@@ -161,6 +188,34 @@ test("public build: metadata, licensing, real destinations, and all internal fra
   );
 });
 
+test("internal links use the canonical URL of the page they point to", async () => {
+  await buildSite();
+  const canonicalOf = new Map();
+  for (const page of allPages)
+    canonicalOf.set(
+      page,
+      (await readFile(`dist/${page}`, "utf8")).match(
+        /rel="canonical" href="([^"]+)"/,
+      )[1],
+    );
+  const wrong = [];
+  for (const page of allPages) {
+    const html = await readFile(`dist/${page}`, "utf8");
+    for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+      const target = new URL(href, canonicalOf.get(page));
+      if (target.origin !== "https://arnx.dev") continue;
+      let file =
+        target.pathname === "/" ? "index.html" : target.pathname.slice(1);
+      if (pages.includes(`${file}.html`)) file += ".html";
+      if (file.endsWith("/")) file += "index.html";
+      if (!canonicalOf.has(file)) continue;
+      if (target.origin + target.pathname !== canonicalOf.get(file))
+        wrong.push(`${page}: ${href} (canonical ${canonicalOf.get(file)})`);
+    }
+  }
+  assert.deepEqual([...new Set(wrong)], []);
+});
+
 test("extensionless CLI links work and missing pages return 404", async () => {
   const server = serve(0);
   await new Promise((resolve) =>
@@ -182,7 +237,9 @@ test("extensionless CLI links work and missing pages return 404", async () => {
       assert.match(response.headers.get("content-type"), /^text\/html/);
       assert((await response.text()).includes(`<h1>${heading}</h1>`), path);
     }
-    assert.equal((await fetch(`${base}/no-such-page`)).status, 404);
+    const missing = await fetch(`${base}/guides/no-such-page`);
+    assert.equal(missing.status, 404);
+    assert((await missing.text()).includes("<h1>Page not found.</h1>"));
     assert.equal((await fetch(`${base}/brand/missing.webp`)).status, 404);
   } finally {
     await new Promise((resolve) => server.close(resolve));

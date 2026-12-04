@@ -60,7 +60,26 @@ export function organization(release) {
     url: `${origin}/`,
     logo: `${origin}/brand/arnx-favicon.svg`,
     email: "info@arnx.dev",
-    sameAs: [release.repository.organizationUrl],
+    sameAs: [
+      release.repository.organizationUrl,
+      release.repository.url,
+      release.repository.npmUrl,
+    ],
+  };
+}
+// The site entity Google reads for the site name; every page points to it.
+export const websiteRef = {
+  "@type": "WebSite",
+  "@id": `${origin}/#website`,
+  name: "arnx",
+  url: `${origin}/`,
+};
+export function website() {
+  return {
+    "@context": "https://schema.org",
+    ...websiteRef,
+    alternateName: "arnx.dev",
+    publisher: { "@id": `${origin}/#organization` },
   };
 }
 const label = (page) => page.listTitle || page.title.replace(/ \| arnx$/, "");
