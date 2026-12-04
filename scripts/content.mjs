@@ -7,6 +7,7 @@ import { origin, websiteRef } from "./discovery.mjs";
 const root = new URL("../src/content/", import.meta.url);
 export const sections = {
   agents: "For coding agents",
+  "github-app": "GitHub App",
   guides: "Guides",
   "case-studies": "Case studies",
   research: "Research",
