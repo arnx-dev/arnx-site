@@ -1,90 +1,76 @@
 <!--meta
 {
-  "title": "arnx GitHub App: bugs proven by a failing test",
-  "description": "A GitHub App that reviews each pull request and reports only bugs it has proven with a failing test. Free for public repositories. Early access.",
-  "summary": "The arnx GitHub App: a check and a comment on each pull request, only for bugs a test has proven. Early access, free for public repositories.",
+  "title": "arnx GitHub App: early-access pull request review",
+  "description": "Connect a public repository for early access to GitHub PR review with executed tests. Learn how activation works and inspect real findings.",
+  "summary": "Install the early-access GitHub App and inspect findings from executed tests.",
   "crumb": "GitHub App",
   "kind": "page",
   "updated": "2026-12-03"
 }
 -->
 <p class="eyebrow">GitHub App · early access</p>
-<h1>Bugs proven by a failing test, on every pull request.</h1>
-<p class="descriptor">
-  arnx writes tests for each change and runs them. It comments only when a test
-  fails: the input, what the code did, what it should do, and the test itself.
-  No opinions, no style notes, and no comment when it finds nothing.
+<h1>Get early access to arnx for GitHub.</h1>
+<p>
+  Select a public repository when you install the App. Your first eligible pull
+  request shows a waiting-list notice until we activate your account. Public
+  repository reviews are free during early access.
 </p>
 <div class="actions">
   <a
     class="button primary"
-    href="https://github.com/apps/arnx-review"
-    data-event="github_click"
+    data-event="app_install_attempt"
+    href="https://github.com/apps/arnx-review/installations/new"
     >Install on GitHub ↗</a
+  ><a
+    class="text-link"
+    data-event="demo_pr_click"
+    href="https://github.com/arnx-dev/checkout-demo/pull/1#issuecomment-7315192944"
+    >See a real PR review ↗</a
   >
 </div>
+<h2 id="what-you-get">After activation</h2>
 <p>
-  <strong>Early access.</strong> Free for public repositories. Install it, and
-  your first pull request shows a waiting-list line until we switch your account
-  on.
+  Open, update or reopen a pull request, or mark a draft ready. A first-time
+  contributor needs a maintainer to comment <code>/arnx review</code>. The App
+  posts a check and includes executable tests for reported findings. Reviewers
+  decide whether the observed behavior needs a fix.
 </p>
-
-<h2 id="what-you-get">What you get</h2>
-<ol>
-  <li>
-    <strong>One click.</strong> Install the App and pick your repositories. No
-    workflow file, no key, nothing added to your code.
-  </li>
-  <li>
-    <strong>A check on each pull request.</strong> arnx fails none by itself, so
-    it does not block a merge. If you ask, a proven bug fails the check for your
-    account.
-  </li>
-  <li>
-    <strong>One comment, only for proven bugs.</strong> Updated in place on each
-    push, with the command to reproduce it yourself. A short note also marks the
-    line each bug is in, and goes away when the bug is gone.
-  </li>
-</ol>
-
-<h2 id="example">A real one</h2>
-<p>
-  From
-  <a href="https://github.com/arnx-dev/checkout-demo/pull/1"
-    >a pull request on our demo shop</a
-  >:
-</p>
-<div class="terminal">
-  <div class="terminal-header"><span>arnx comment</span></div>
-  <pre><code>✗ Same discount code applied twice when written with different case or spaces
-  Input: checkout on a $100 cart with codes ["SAVE10", "save10"]
-  Actual: the receipt lists SAVE10 twice and the discount is 20 instead of 10
-  Expected: both entries count as one code: discount 10
-  src/checkout.ts:33
-
-  it("case variants of same code count once", () =&gt; {
-    const r = checkout(cartOf(100), ["SAVE10", "save10"]);
+<h2 id="example">A real review</h2>
+<article class="path-card review-sample">
+  <p class="eyebrow">checkout-demo · PR #2</p>
+  <h3>A space inside a discount code</h3>
+  <pre><code>it(&quot;S2: spaces inside a code are ignored&quot;, () =&gt; {
+    const r = checkout(cartOf(100), [&quot;SAVE 10&quot;]);
+    expect(r.codes).toEqual([&quot;SAVE10&quot;]);
     expect(r.discount).toBe(10);
+    expect(r.total).toBe(97.2);
   });</code></pre>
-</div>
-
-<h2 id="what-it-touches">What it touches</h2>
-<ul>
-  <li>
-    It reads your code and writes checks and pull request comments. It cannot
-    push.
-  </li>
-  <li>
-    Each review runs on a separate machine that holds no other service or key,
-    with a read-only copy of the repository; tests run without network access.
-    The change is sent to the language models that write the tests.
-  </li>
-  <li>Python, JavaScript and TypeScript today; Go and Rust are early.</li>
-</ul>
+  <p>
+    <strong>Failed.</strong> Checkout threw
+    <code>unknown discount code: SAVE 10</code> before the assertions ran. The
+    reviewer interpreted the code comment about ignoring spaces as including
+    internal spaces.
+  </p>
+  <a
+    class="text-link"
+    href="https://github.com/arnx-dev/checkout-demo/pull/2#issuecomment-7316716339"
+    data-event="demo_pr_click"
+    >Read the full review on GitHub ↗</a
+  >
+</article>
+<h2 id="what-it-touches">Repository access and test setup</h2>
 <p>
-  The App runs the open-source
-  <a href="https://github.com/arnx-dev/arnx">arnx CLI</a>. To review a change on
-  your own machine before the pull request, start with the
-  <a href="/quickstart.html">quickstart</a>; for coding agents, see
-  <a href="/agents/">arnx for coding agents</a>.
+  The App reads repository code and writes GitHub checks and review comments.
+  The hosted worker runs the open-source engine with a read-only checkout. The
+  change is sent to the models used for review. You do not need local tools or
+  model keys.
+</p>
+<p>
+  The demo exercises TypeScript with Vitest. A review needs a working test
+  environment and can stop at setup or execution limits. Private repository
+  access requires a separate invitation.
+</p>
+<p>
+  For local review, see the
+  <a href="/quickstart.html">open-source CLI quickstart</a>.
 </p>

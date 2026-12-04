@@ -122,3 +122,16 @@ test("provider errors, malformed success and transport failures never report suc
     assert.equal((await result.json()).ok, false);
   }
 });
+
+test("legacy terms URL permanently redirects to the canonical page", async () => {
+  const response = await handleRequest(
+    new Request("https://arnx.dev/terms.html?lang=en"),
+    env,
+    never,
+  );
+  assert.equal(response.status, 301);
+  assert.equal(
+    response.headers.get("location"),
+    "https://arnx.dev/terms?lang=en",
+  );
+});

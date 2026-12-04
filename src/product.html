@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#faf8f3" />
-    <title>Product: arnx open-source AI code review</title>
+    <title>arnx | GitHub pull request review and verification engine</title>
     <meta
       name="description"
       content="How arnx turns suspected bugs into tests, lets developers validate findings, and reruns accepted regression checks without model calls."
@@ -12,7 +12,7 @@
     <link rel="canonical" href="https://arnx.dev/product.html" />
     <meta
       property="og:title"
-      content="Product: arnx open-source AI code review"
+      content="arnx | GitHub pull request review and verification engine"
     />
     <meta
       property="og:description"
@@ -30,7 +30,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Product: arnx open-source AI code review"
+      content="arnx | GitHub pull request review and verification engine"
     />
     <meta
       name="twitter:description"
@@ -48,17 +48,23 @@
   <body>
     {{HEADER}}
     <main id="main" class="case-article wrap">
-      <p class="eyebrow">Open-source AI code review</p>
+      <p class="eyebrow">GitHub App · early access</p>
       <h1>Your agent writes the code. arnx checks the behavior.</h1>
       <p class="descriptor">
-        A CLI for investigating changes with executable evidence.
+        Independent tests for suspected bugs in GitHub pull requests.
       </p>
       <p>
         arnx reads a code change, investigates suspected bugs, and generates and
         runs targeted tests in Docker. A failure is evidence to inspect. You
         decide whether the behavior is wrong and which tests to keep.
       </p>
-      <h2>From a change to a regression check</h2>
+      <a
+        class="button primary"
+        href="/github-app/"
+        data-event="early_access_click"
+        >Get early access ↗</a
+      >
+      <h2>The open-source CLI workflow</h2>
       <p>
         Start with <code>arnx scan</code>: what may be broken, in under a
         minute. No Docker, no setup, nothing run. It lists suspects, ranked:

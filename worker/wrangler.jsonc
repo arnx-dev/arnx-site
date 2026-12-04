@@ -1,5 +1,7 @@
 {
   "name": "arnx-pilot-form",
+  "workers_dev": true,
+  "routes": [{ "pattern": "arnx.dev/terms.html", "zone_name": "arnx.dev" }],
   "main": "index.ts",
   "compatibility_date": "2026-10-15",
   "vars": {

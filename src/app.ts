@@ -8,6 +8,9 @@ document.addEventListener("click", (event) => {
   if (!action) return;
   const name = action.dataset.event;
   if (
+    name !== "early_access_click" &&
+    name !== "demo_pr_click" &&
+    name !== "app_install_attempt" &&
     name !== "github_click" &&
     name !== "docs_click" &&
     name !== "pilot_click" &&
@@ -27,13 +30,19 @@ document.addEventListener("click", (event) => {
   trackEvent(name, {
     location,
     destination:
-      name === "github_click"
-        ? "github"
-        : name === "docs_click"
-          ? "docs"
-          : name === "cloud_click" && !action.href.startsWith("mailto:")
-            ? "docs"
-            : "email",
+      name === "early_access_click"
+        ? "github_app"
+        : name === "demo_pr_click"
+          ? "demo_pr"
+          : name === "app_install_attempt"
+            ? "github_install"
+            : name === "github_click"
+              ? "github"
+              : name === "docs_click"
+                ? "docs"
+                : name === "cloud_click" && !action.href.startsWith("mailto:")
+                  ? "docs"
+                  : "email",
   });
 });
 const menu = document.querySelector<HTMLButtonElement>(".menu-toggle");

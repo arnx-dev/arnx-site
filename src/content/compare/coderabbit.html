@@ -2,7 +2,7 @@
 {
   "title": "arnx vs CodeRabbit: executed tests and pull request review",
   "description": "How arnx and CodeRabbit differ: where each reviews code, what each produces, tests, languages and cost, with sources. When CodeRabbit fits better, and how to use both.",
-  "summary": "CodeRabbit reviews pull requests across a team in any language. arnx runs before the pull request and backs each finding with a test it executed. Many teams can use both.",
+  "summary": "CodeRabbit reviews pull requests across a team in any language. The arnx CLI runs before the pull request and backs each finding with a test it executed. Many teams can use both.",
   "crumb": "arnx vs CodeRabbit",
   "listTitle": "arnx vs CodeRabbit",
   "kind": "article",
@@ -12,16 +12,24 @@
 -->
 <p class="eyebrow">Compare / CodeRabbit</p>
 <h1>arnx and CodeRabbit do different jobs.</h1>
+<p>
+  For review inside GitHub, the
+  <a href="/github-app/" data-event="early_access_click"
+    >early-access arnx App</a
+  >
+  posts findings backed by executed tests. The local workflows compared below
+  use the open-source CLI.
+</p>
 <p class="descriptor">
-  One reviews the pull request. One tests the change before it.
+  Compare review comments with behavior observed in executed tests.
 </p>
 <p>
   CodeRabbit is a hosted AI reviewer that comments on pull requests for a whole
   team, in any language, on the common code hosts. It also has an IDE extension
-  and a CLI. arnx is an open-source CLI that a developer or their coding agent
-  runs on their own machine once a change is finished. It writes tests for what
-  looks broken, runs them in Docker, reruns each failure on the code before the
-  change, and reports the tests that failed.
+  and a CLI. The arnx verification engine includes an open-source CLI that a
+  developer or their coding agent runs on their own machine once a change is
+  finished. It writes tests for what looks broken, runs them in Docker, reruns
+  each failure on the code before the change, and reports the tests that failed.
 </p>
 <p>
   So the question is rarely which one to pick. CodeRabbit covers every pull

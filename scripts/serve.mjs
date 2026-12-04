@@ -21,6 +21,13 @@ export function serve(port = Number(process.env.PORT || 4173)) {
       const path = decodeURIComponent(
         new URL(req.url, "http://localhost").pathname,
       );
+      if (path === "/terms.html") {
+        res.writeHead(301, {
+          Location: "/terms" + new URL(req.url, "http://localhost").search,
+        });
+        res.end();
+        return;
+      }
       let file = resolve(
         root,
         "." + (path.endsWith("/") ? path + "index.html" : path),

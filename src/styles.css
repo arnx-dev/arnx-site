@@ -2235,3 +2235,27 @@ details[open] > summary::after {
 .start-paths {
   margin-top: 32px;
 }
+
+.hero.review-hero {
+  height: auto;
+  min-height: 0;
+  align-items: center;
+  padding-block: clamp(2.5rem, 7vw, 6rem);
+}
+.review-hero > *,
+.review-sample {
+  min-width: 0;
+}
+.review-sample pre {
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-block: 1rem;
+  border-block: 1px solid currentColor;
+}
+.review-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 2.5rem;
+  padding-inline-start: 1.5rem;
+}

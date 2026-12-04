@@ -68,7 +68,7 @@ try {
         );
       }
       if (route === "index.html" && [1440, 390].includes(width)) {
-        await page.locator(".hero-mascot").evaluate((image) => image.decode());
+        await page.locator(".hero .review-sample pre").waitFor();
         await page.screenshot({
           path: `artifacts/landing-${width}.png`,
           fullPage: true,
@@ -268,6 +268,9 @@ try {
       ([command, event]) =>
         command === "event" &&
         [
+          "early_access_click",
+          "demo_pr_click",
+          "app_install_attempt",
           "github_click",
           "docs_click",
           "pilot_click",
@@ -285,8 +288,8 @@ try {
   await page.evaluate(() => {
     delete window.gtag;
   });
-  await page.locator('.hero a[data-event="docs_click"]').click();
-  assert(new URL(page.url()).pathname.endsWith("quickstart.html"));
+  await page.locator('.hero a[data-event="early_access_click"]').click();
+  assert(new URL(page.url()).pathname.endsWith("/github-app/"));
   await page.emulateMedia({ reducedMotion: "reduce" });
   assert.equal(
     await page.evaluate(

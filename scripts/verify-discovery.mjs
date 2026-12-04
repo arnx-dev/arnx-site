@@ -69,10 +69,10 @@ export function inspectHtml(html, canonical) {
     const app = schemas.find((s) => s["@type"] === "SoftwareApplication");
     assert(app, `${canonical}: missing SoftwareApplication`);
     assert.equal(app.name, "arnx");
-    assert.equal(app.license, "https://www.apache.org/licenses/LICENSE-2.0");
+    assert.equal(app.installUrl, `${origin}/github-app/`);
     assert.equal(app.applicationCategory, "DeveloperApplication");
     assert.equal(app.url, `${origin}/`);
-    assert(app.description.includes("regression"));
+    assert(app.description.includes("executable evidence"));
     assert(!app.aggregateRating && !app.review, "No fabricated ratings");
   }
   return { title, description };

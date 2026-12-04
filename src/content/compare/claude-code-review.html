@@ -2,7 +2,7 @@
 {
   "title": "arnx vs Claude Code's native review: a second, executed check",
   "description": "How arnx differs from Claude Code's /code-review, ultrareview and managed Code Review: output, test execution, cost and limits, with sources, and how to use both.",
-  "summary": "Claude Code's own review reads the change and reports findings in the same tool that wrote it. arnx is a separate tool that proves suspected bugs with tests it runs.",
+  "summary": "Claude Code's own review reads the change and reports findings in the same tool that wrote it. arnx is a separate tool that investigates suspected bugs with tests it runs.",
   "crumb": "arnx vs Claude Code's native review",
   "listTitle": "arnx vs Claude Code's native review",
   "kind": "article",
@@ -12,6 +12,14 @@
 -->
 <p class="eyebrow">Compare / Claude Code</p>
 <h1>arnx and Claude Code's own review work together.</h1>
+<p>
+  For review inside GitHub, the
+  <a href="/github-app/" data-event="early_access_click"
+    >early-access arnx App</a
+  >
+  posts findings backed by executed tests. The local workflows compared below
+  use the open-source CLI.
+</p>
 <p class="descriptor">
   One is built into the agent. One checks the agent's work from outside.
 </p>

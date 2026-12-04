@@ -12,6 +12,11 @@ export async function handleRequest(
   env: Env,
   send: typeof fetch = fetch,
 ): Promise<Response> {
+  const url = new URL(request.url);
+  if (url.hostname === "arnx.dev" && url.pathname === "/terms.html") {
+    url.pathname = "/terms";
+    return Response.redirect(url.href, 301);
+  }
   const origin = request.headers.get("Origin") || "";
   const allowed = (env.ALLOWED_ORIGINS || "")
     .split(",")

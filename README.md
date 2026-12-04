@@ -39,3 +39,15 @@ Events contain only curated UI locations and destination categories. They do not
 ## Deployment
 
 This task does not deploy or push. The existing GitHub Pages workflow deploys on a push to `main`; review release gates and the local `HANDOFF.md` before merging. Run build and checks on the final source. Font licenses and the website LICENSE/NOTICE are included in the build.
+
+### GitHub App acquisition
+
+The consent-controlled site analytics records `early_access_click`, `demo_pr_click`, and `app_install_attempt` with curated placement and destination labels. The installation attempt is the outbound click to GitHub.
+
+On the control host, read the existing service history to count installations and completed worker reviews per installation period:
+
+```sh
+journalctl -u arnx-app.service -o cat --no-pager | node scripts/acquisition-report.mjs
+```
+
+Use the complete chronological journal. The report is a cumulative snapshot. Repeated runs replace the previous snapshot. Removal and reinstallation begin a new installation period. Only clean and findings outcomes count as completed reviews. Each completed run counts, including later reviews on the same PR. The control server logs the worker result before publishing the GitHub check, so this measures execution completion. Missing installation history is reported separately. Only aggregate counts leave the reader. These counts and browser click totals have no shared user identifier.

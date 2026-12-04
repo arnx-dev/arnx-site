@@ -22,8 +22,8 @@ export function robots(policy = crawlerPolicy) {
 }
 // The one factual product description, reused by metadata, JSON-LD and llms.txt.
 export const productDescription =
-  "arnx is an open-source AI code review CLI for coding agents. It investigates code changes, generates and executes tests for suspected bugs in Docker, compares behavior before and after the change, and lets developers retain accepted tests as regression checks.";
-export function softwareApplication(release) {
+  "arnx reviews GitHub pull requests with executable evidence. The early-access App uses the open-source verification engine to generate and run tests for suspected bugs.";
+export function softwareApplication() {
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -32,23 +32,8 @@ export function softwareApplication(release) {
     url: `${origin}/`,
     description: productDescription,
     applicationCategory: "DeveloperApplication",
-    operatingSystem: "macOS, Linux",
-    license: "https://www.apache.org/licenses/LICENSE-2.0",
-    softwareVersion: release.cli.version,
-    sameAs: [release.repository.url, release.repository.npmUrl],
-    downloadUrl: release.repository.npmUrl,
-    installUrl: `${origin}/quickstart.html`,
-    softwareHelp: `${origin}/quickstart.html`,
-    softwareRequirements: "Docker; Node.js 20 or later for the npm package",
+    installUrl: `${origin}/github-app/`,
     publisher: { "@id": `${origin}/#organization` },
-    featureList: [
-      "Code change investigation",
-      "Test generation and execution for suspected bugs in Docker",
-      "Before and after comparison of each failing test",
-      "Second-model challenge of each finding",
-      "Accepted regression tests rerun without model calls",
-      "Agent Skill for Claude Code, Codex and other coding agents",
-    ],
   };
 }
 export function organization(release) {
@@ -97,6 +82,8 @@ export function llms(release, content = [], sections = {}) {
 
 > ${productDescription}
 
+## Open-source CLI
+
 - Latest release: arnx ${release.cli.version} (checked ${release.checkedAt}). Apache License 2.0.
 - Install: \`${release.cli.installCommand}\` (Node 20 or later), or a standalone binary from GitHub Releases. Reviews and checks need Docker running; a scan does not. macOS and Linux; Windows through WSL 2.
 - Languages and runners: Python (pytest); JavaScript and TypeScript (vitest, jest, node:test, bun); Rust (cargo-nextest, early); Go (go test, early).
@@ -109,7 +96,7 @@ export function llms(release, content = [], sections = {}) {
 ## Start here
 - [Quickstart](${origin}/quickstart.html): install, first review, Cloud, the agent skill, costs and common failures.
 - [For coding agents](${origin}/agents/): when an agent should use arnx, what needs human approval, and the fix loop.
-- [GitHub App](${origin}/github-app/): pull request review that comments only on bugs a test has proven; early access, free for public repositories.
+- [GitHub App](${origin}/github-app/): pull request review with executed tests; early access, free for public repositories.
 - [Product](${origin}/product.html): what a finding and a check mean.
 - [Source code](${repo.url}): the Apache-2.0 CLI.
 - [Agent Skill (SKILL.md)](${repo.skillUrl}): the instructions an agent follows.

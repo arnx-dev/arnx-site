@@ -102,7 +102,10 @@ test("public build: metadata, licensing, real destinations, and all internal fra
   );
   const overview = await readFile("dist/llms.txt", "utf8");
   const fullText = await readFile("dist/llms-full.txt", "utf8");
-  assert.match(overview, /^# arnx\n\n> arnx is an open-source/);
+  assert.match(
+    overview,
+    /^# arnx\n\n> arnx reviews GitHub pull requests with executable evidence/,
+  );
   for (const page of content) {
     assert(
       sitemap.includes(

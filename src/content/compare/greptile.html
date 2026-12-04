@@ -2,7 +2,7 @@
 {
   "title": "arnx vs Greptile: executed tests and codebase-aware PR review",
   "description": "How arnx and Greptile differ: where each reviews code, what each produces, tests, languages and cost, with sources. When Greptile fits better, and how to use both.",
-  "summary": "Greptile reviews every pull request with a graph of the whole codebase. arnx runs before the pull request and backs each finding with a unit-level test it executed.",
+  "summary": "Greptile reviews every pull request with a graph of the whole codebase. The arnx CLI runs before the pull request and backs each finding with a unit-level test it executed.",
   "crumb": "arnx vs Greptile",
   "listTitle": "arnx vs Greptile",
   "kind": "article",
@@ -12,16 +12,25 @@
 -->
 <p class="eyebrow">Compare / Greptile</p>
 <h1>arnx and Greptile look at a change from two sides.</h1>
+<p>
+  For review inside GitHub, the
+  <a href="/github-app/" data-event="early_access_click"
+    >early-access arnx App</a
+  >
+  posts findings backed by executed tests. The local workflows compared below
+  use the open-source CLI.
+</p>
 <p class="descriptor">
   One reads the whole codebase. One runs tests on the change.
 </p>
 <p>
   Greptile is a hosted AI reviewer that comments on every pull request, using a
   graph of the whole repository to reason beyond the diff. It works with any
-  language and the common code hosts. arnx is an open-source CLI that a
-  developer or their coding agent runs on their own machine once a change is
-  finished. It writes tests for what looks broken, runs them in Docker, reruns
-  each failure on the code before the change, and reports the tests that failed.
+  language and the common code hosts. The arnx verification engine includes an
+  open-source CLI that a developer or their coding agent runs on their own
+  machine once a change is finished. It writes tests for what looks broken, runs
+  them in Docker, reruns each failure on the code before the change, and reports
+  the tests that failed.
 </p>
 <p>
   They answer different questions. Greptile asks what a reviewer who knows the

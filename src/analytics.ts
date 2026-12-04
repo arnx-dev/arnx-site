@@ -1,4 +1,7 @@
 type AnalyticsEvent =
+  | "early_access_click"
+  | "demo_pr_click"
+  | "app_install_attempt"
   | "github_click"
   | "docs_click"
   | "install_copy"
