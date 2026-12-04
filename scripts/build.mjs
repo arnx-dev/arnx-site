@@ -206,6 +206,7 @@ export async function buildSite() {
   await copyFile("NOTICE", "dist/licenses/NOTICE.txt");
   for (const [pkg, name] of [
     ["inter", "Inter"],
+    ["montagu-slab", "Montagu-Slab"],
     ["jetbrains-mono", "JetBrains-Mono"],
   ])
     await copyFile(
